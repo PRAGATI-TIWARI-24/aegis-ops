@@ -1,0 +1,2314 @@
+{
+  "total_steps": 46,
+  "duration_sec": 230.0,
+  "forecast_backend": "pytorch_bilstm_mps",
+  "summary": {
+    "reactive_hpa": {
+      "avg_replicas": 3.17,
+      "peak_replicas": 8,
+      "sla_breach_steps": 22,
+      "false_scale_steps_during_faults": 13,
+      "bill_shock_blocks": 0,
+      "finops": {
+        "sandbox_cost_usd": 0.012989,
+        "sandbox_waste_usd": 0.008896,
+        "projected_monthly_usd": 1463.77,
+        "projected_monthly_inr": 123688.35,
+        "projected_monthly_waste_usd": 1002.58,
+        "projected_monthly_waste_inr": 84718.05
+      }
+    },
+    "naive_ml": {
+      "avg_replicas": 2.13,
+      "peak_replicas": 4,
+      "sla_breach_steps": 14,
+      "false_scale_steps_during_faults": 15,
+      "bill_shock_blocks": 0,
+      "finops": {
+        "sandbox_cost_usd": 0.008718,
+        "sandbox_waste_usd": 0.003381,
+        "projected_monthly_usd": 982.53,
+        "projected_monthly_inr": 83023.69,
+        "projected_monthly_waste_usd": 380.98,
+        "projected_monthly_waste_inr": 32192.86
+      }
+    },
+    "aegisops_guard": {
+      "avg_replicas": 1.5,
+      "peak_replicas": 4,
+      "sla_breach_steps": 0,
+      "false_scale_steps_during_faults": 1,
+      "bill_shock_blocks": 14,
+      "finops": {
+        "sandbox_cost_usd": 0.006138,
+        "sandbox_waste_usd": 0.000801,
+        "projected_monthly_usd": 691.78,
+        "projected_monthly_inr": 58455.45,
+        "projected_monthly_waste_usd": 90.23,
+        "projected_monthly_waste_inr": 7624.62
+      }
+    }
+  },
+  "aegisops_savings": {
+    "vs_naive_ml_pct": 29.59,
+    "vs_naive_ml_monthly_inr": 24568.24,
+    "vs_reactive_hpa_pct": 52.74,
+    "vs_reactive_hpa_monthly_inr": 65232.9
+  },
+  "timeline": [
+    {
+      "timestamp_utc": "2026-12-14T16:00:10+00:00",
+      "elapsed_sec": 0.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 0.67,
+        "mem_percent": 7.33,
+        "mem_mb": 56.31,
+        "rps_pay": 0.0,
+        "p95_latency_ms": 0.0,
+        "pred_cpu_pct": 1.99,
+        "pred_mem_pct": 8.5,
+        "pred_rps": 0.0,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:00:15+00:00",
+      "elapsed_sec": 5.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 0.0,
+        "mem_percent": 7.33,
+        "mem_mb": 56.31,
+        "rps_pay": 0.0,
+        "p95_latency_ms": 0.0,
+        "pred_cpu_pct": 1.8,
+        "pred_mem_pct": 8.54,
+        "pred_rps": 0.0,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:00:20+00:00",
+      "elapsed_sec": 10.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 5.33,
+        "mem_percent": 7.33,
+        "mem_mb": 56.33,
+        "rps_pay": 5.2,
+        "p95_latency_ms": 49.63,
+        "pred_cpu_pct": 3.48,
+        "pred_mem_pct": 8.22,
+        "pred_rps": 9.88,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:00:25+00:00",
+      "elapsed_sec": 15.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 5.33,
+        "mem_percent": 7.34,
+        "mem_mb": 56.35,
+        "rps_pay": 10.94,
+        "p95_latency_ms": 49.23,
+        "pred_cpu_pct": 3.98,
+        "pred_mem_pct": 8.21,
+        "pred_rps": 20.79,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:00:30+00:00",
+      "elapsed_sec": 20.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 4.67,
+        "mem_percent": 7.34,
+        "mem_mb": 56.35,
+        "rps_pay": 16.8,
+        "p95_latency_ms": 49.22,
+        "pred_cpu_pct": 4.16,
+        "pred_mem_pct": 8.25,
+        "pred_rps": 27.24,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:00:35+00:00",
+      "elapsed_sec": 25.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 4.67,
+        "mem_percent": 7.34,
+        "mem_mb": 56.34,
+        "rps_pay": 17.0,
+        "p95_latency_ms": 49.05,
+        "pred_cpu_pct": 4.23,
+        "pred_mem_pct": 8.25,
+        "pred_rps": 22.45,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:00:40+00:00",
+      "elapsed_sec": 30.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 4.67,
+        "mem_percent": 7.34,
+        "mem_mb": 56.34,
+        "rps_pay": 16.26,
+        "p95_latency_ms": 48.92,
+        "pred_cpu_pct": 4.51,
+        "pred_mem_pct": 8.24,
+        "pred_rps": 15.77,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:00:45+00:00",
+      "elapsed_sec": 35.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 4.0,
+        "mem_percent": 7.34,
+        "mem_mb": 56.34,
+        "rps_pay": 16.33,
+        "p95_latency_ms": 48.71,
+        "pred_cpu_pct": 4.21,
+        "pred_mem_pct": 8.29,
+        "pred_rps": 15.73,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:00:50+00:00",
+      "elapsed_sec": 40.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 5.33,
+        "mem_percent": 7.34,
+        "mem_mb": 56.35,
+        "rps_pay": 16.54,
+        "p95_latency_ms": 48.76,
+        "pred_cpu_pct": 4.8,
+        "pred_mem_pct": 8.21,
+        "pred_rps": 16.79,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:00:55+00:00",
+      "elapsed_sec": 45.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 3.33,
+        "mem_percent": 7.34,
+        "mem_mb": 56.35,
+        "rps_pay": 17.0,
+        "p95_latency_ms": 48.69,
+        "pred_cpu_pct": 4.52,
+        "pred_mem_pct": 8.34,
+        "pred_rps": 17.6,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:00+00:00",
+      "elapsed_sec": 50.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 4.67,
+        "mem_percent": 7.34,
+        "mem_mb": 56.35,
+        "rps_pay": 16.81,
+        "p95_latency_ms": 48.66,
+        "pred_cpu_pct": 4.98,
+        "pred_mem_pct": 8.26,
+        "pred_rps": 17.05,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:05+00:00",
+      "elapsed_sec": 55.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 4.67,
+        "mem_percent": 7.34,
+        "mem_mb": 56.35,
+        "rps_pay": 16.87,
+        "p95_latency_ms": 48.83,
+        "pred_cpu_pct": 5.21,
+        "pred_mem_pct": 8.27,
+        "pred_rps": 16.75,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:10+00:00",
+      "elapsed_sec": 60.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 4.67,
+        "mem_percent": 7.34,
+        "mem_mb": 56.34,
+        "rps_pay": 16.73,
+        "p95_latency_ms": 48.95,
+        "pred_cpu_pct": 5.44,
+        "pred_mem_pct": 8.28,
+        "pred_rps": 16.66,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:15+00:00",
+      "elapsed_sec": 65.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 6.0,
+        "mem_percent": 7.34,
+        "mem_mb": 56.34,
+        "rps_pay": 16.86,
+        "p95_latency_ms": 49.09,
+        "pred_cpu_pct": 5.89,
+        "pred_mem_pct": 8.21,
+        "pred_rps": 16.85,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:20+00:00",
+      "elapsed_sec": 70.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 15.93,
+        "mem_percent": 7.36,
+        "mem_mb": 56.49,
+        "rps_pay": 28.73,
+        "p95_latency_ms": 49.25,
+        "pred_cpu_pct": 10.59,
+        "pred_mem_pct": 7.6,
+        "pred_rps": 39.53,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 2,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 2,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:25+00:00",
+      "elapsed_sec": 75.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 16.0,
+        "mem_percent": 7.36,
+        "mem_mb": 56.49,
+        "rps_pay": 48.02,
+        "p95_latency_ms": 49.22,
+        "pred_cpu_pct": 11.84,
+        "pred_mem_pct": 7.63,
+        "pred_rps": 76.06,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 2
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 3,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:30+00:00",
+      "elapsed_sec": 80.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 17.33,
+        "mem_percent": 7.35,
+        "mem_mb": 56.45,
+        "rps_pay": 65.89,
+        "p95_latency_ms": 49.14,
+        "pred_cpu_pct": 13.28,
+        "pred_mem_pct": 7.63,
+        "pred_rps": 99.33,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 2
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 4,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.0003558541666666667,
+          "wasted_replicas": 2,
+          "waste_cost_usd": 0.00017792708333333335,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:35+00:00",
+      "elapsed_sec": 85.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 17.33,
+        "mem_percent": 7.35,
+        "mem_mb": 56.46,
+        "rps_pay": 73.41,
+        "p95_latency_ms": 49.12,
+        "pred_cpu_pct": 13.69,
+        "pred_mem_pct": 7.66,
+        "pred_rps": 96.26,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 3
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 4,
+          "action": "HOLD",
+          "cost_usd": 0.0003558541666666667,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:40+00:00",
+      "elapsed_sec": 90.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 18.0,
+        "mem_percent": 7.35,
+        "mem_mb": 56.46,
+        "rps_pay": 73.26,
+        "p95_latency_ms": 49.02,
+        "pred_cpu_pct": 14.77,
+        "pred_mem_pct": 7.64,
+        "pred_rps": 79.89,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 3
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 4,
+          "action": "HOLD",
+          "cost_usd": 0.0003558541666666667,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:45+00:00",
+      "elapsed_sec": 95.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 17.33,
+        "mem_percent": 7.35,
+        "mem_mb": 56.46,
+        "rps_pay": 74.2,
+        "p95_latency_ms": 48.93,
+        "pred_cpu_pct": 14.49,
+        "pred_mem_pct": 7.66,
+        "pred_rps": 74.91,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 3
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 3,
+          "action": "SCALE_IN",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:50+00:00",
+      "elapsed_sec": 100.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 17.33,
+        "mem_percent": 7.35,
+        "mem_mb": 56.46,
+        "rps_pay": 74.05,
+        "p95_latency_ms": 48.95,
+        "pred_cpu_pct": 14.72,
+        "pred_mem_pct": 7.66,
+        "pred_rps": 74.76,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 3
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:01:55+00:00",
+      "elapsed_sec": 105.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 16.0,
+        "mem_percent": 7.35,
+        "mem_mb": 56.46,
+        "rps_pay": 75.14,
+        "p95_latency_ms": 48.93,
+        "pred_cpu_pct": 14.8,
+        "pred_mem_pct": 7.71,
+        "pred_rps": 75.99,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 3
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T16:02:00+00:00",
+      "elapsed_sec": 110.0,
+      "scenario": "surge",
+      "metrics": {
+        "cpu_util_pct": 18.0,
+        "mem_percent": 7.35,
+        "mem_mb": 56.46,
+        "rps_pay": 74.85,
+        "p95_latency_ms": 48.9,
+        "pred_cpu_pct": 15.93,
+        "pred_mem_pct": 7.66,
+        "pred_rps": 75.57,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 3
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:08:27+00:00",
+      "elapsed_sec": 0.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 0.67,
+        "mem_percent": 7.01,
+        "mem_mb": 53.86,
+        "rps_pay": 5.73,
+        "p95_latency_ms": 48.72,
+        "pred_cpu_pct": 11.66,
+        "pred_mem_pct": 8.49,
+        "pred_rps": 0.0,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 2,
+          "action": "SCALE_IN",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 2,
+          "action": "SCALE_IN",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:08:32+00:00",
+      "elapsed_sec": 5.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 1.33,
+        "mem_percent": 7.01,
+        "mem_mb": 53.8,
+        "rps_pay": 0.0,
+        "p95_latency_ms": 48.78,
+        "pred_cpu_pct": 11.03,
+        "pred_mem_pct": 8.45,
+        "pred_rps": 0.0,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "SCALE_IN",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "SCALE_IN",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:08:37+00:00",
+      "elapsed_sec": 10.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 6.0,
+        "mem_percent": 7.01,
+        "mem_mb": 53.85,
+        "rps_pay": 5.27,
+        "p95_latency_ms": 48.46,
+        "pred_cpu_pct": 11.2,
+        "pred_mem_pct": 8.3,
+        "pred_rps": 4.86,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:08:42+00:00",
+      "elapsed_sec": 15.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 6.6,
+        "mem_percent": 7.01,
+        "mem_mb": 53.85,
+        "rps_pay": 13.47,
+        "p95_latency_ms": 48.92,
+        "pred_cpu_pct": 11.13,
+        "pred_mem_pct": 8.29,
+        "pred_rps": 25.59,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:08:47+00:00",
+      "elapsed_sec": 20.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 8.0,
+        "mem_percent": 7.01,
+        "mem_mb": 53.86,
+        "rps_pay": 21.53,
+        "p95_latency_ms": 49.04,
+        "pred_cpu_pct": 11.48,
+        "pred_mem_pct": 8.24,
+        "pred_rps": 36.16,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 2,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 2,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:08:52+00:00",
+      "elapsed_sec": 25.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 6.67,
+        "mem_percent": 16.43,
+        "mem_mb": 126.16,
+        "rps_pay": 24.93,
+        "p95_latency_ms": 49.12,
+        "pred_cpu_pct": 10.73,
+        "pred_mem_pct": 15.76,
+        "pred_rps": 35.24,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 2,
+          "action": "HOLD",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 2,
+          "action": "HOLD",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:08:57+00:00",
+      "elapsed_sec": 30.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 8.0,
+        "mem_percent": 28.19,
+        "mem_mb": 216.52,
+        "rps_pay": 24.6,
+        "p95_latency_ms": 49.13,
+        "pred_cpu_pct": 10.27,
+        "pred_mem_pct": 27.47,
+        "pred_rps": 27.36,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "memory_leak_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 2,
+          "action": "HOLD",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:02+00:00",
+      "elapsed_sec": 35.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 6.67,
+        "mem_percent": 39.96,
+        "mem_mb": 306.88,
+        "rps_pay": 24.47,
+        "p95_latency_ms": 76.86,
+        "pred_cpu_pct": 9.04,
+        "pred_mem_pct": 39.27,
+        "pred_rps": 24.06,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "memory_leak_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 2,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 2,
+          "waste_cost_usd": 0.00017792708333333335,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:07+00:00",
+      "elapsed_sec": 40.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 7.33,
+        "mem_percent": 51.73,
+        "mem_mb": 397.25,
+        "rps_pay": 22.87,
+        "p95_latency_ms": 194.31,
+        "pred_cpu_pct": 9.06,
+        "pred_mem_pct": 51.03,
+        "pred_rps": 21.31,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "memory_leak_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 4,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0003558541666666667,
+          "wasted_replicas": 3,
+          "waste_cost_usd": 0.00026689062500000004,
+          "sla_breach": 0
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 2,
+          "waste_cost_usd": 0.00017792708333333335,
+          "sla_breach": 0
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:12+00:00",
+      "elapsed_sec": 45.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 5.33,
+        "mem_percent": 59.31,
+        "mem_mb": 455.49,
+        "rps_pay": 21.33,
+        "p95_latency_ms": 225.66,
+        "pred_cpu_pct": 7.96,
+        "pred_mem_pct": 58.65,
+        "pred_rps": 18.5,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "memory_leak_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 6,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0005337812500000001,
+          "wasted_replicas": 5,
+          "waste_cost_usd": 0.0004448177083333334,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 4,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.0003558541666666667,
+          "wasted_replicas": 3,
+          "waste_cost_usd": 0.00026689062500000004,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:17+00:00",
+      "elapsed_sec": 50.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 6.0,
+        "mem_percent": 59.31,
+        "mem_mb": 455.49,
+        "rps_pay": 19.79,
+        "p95_latency_ms": 235.22,
+        "pred_cpu_pct": 7.89,
+        "pred_mem_pct": 58.92,
+        "pred_rps": 17.02,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "memory_leak_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 4,
+          "action": "HOLD",
+          "cost_usd": 0.0003558541666666667,
+          "wasted_replicas": 3,
+          "waste_cost_usd": 0.00026689062500000004,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:22+00:00",
+      "elapsed_sec": 55.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 5.33,
+        "mem_percent": 59.31,
+        "mem_mb": 455.52,
+        "rps_pay": 19.33,
+        "p95_latency_ms": 239.56,
+        "pred_cpu_pct": 8.06,
+        "pred_mem_pct": 59.22,
+        "pred_rps": 17.53,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "memory_leak_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 4,
+          "action": "HOLD",
+          "cost_usd": 0.0003558541666666667,
+          "wasted_replicas": 3,
+          "waste_cost_usd": 0.00026689062500000004,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:27+00:00",
+      "elapsed_sec": 60.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 6.0,
+        "mem_percent": 59.31,
+        "mem_mb": 455.52,
+        "rps_pay": 19.8,
+        "p95_latency_ms": 242.09,
+        "pred_cpu_pct": 9.36,
+        "pred_mem_pct": 59.33,
+        "pred_rps": 19.81,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "memory_leak_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 4,
+          "action": "HOLD",
+          "cost_usd": 0.0003558541666666667,
+          "wasted_replicas": 3,
+          "waste_cost_usd": 0.00026689062500000004,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:32+00:00",
+      "elapsed_sec": 65.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 6.0,
+        "mem_percent": 7.02,
+        "mem_mb": 53.95,
+        "rps_pay": 21.4,
+        "p95_latency_ms": 240.7,
+        "pred_cpu_pct": 7.61,
+        "pred_mem_pct": 13.2,
+        "pred_rps": 23.26,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "SCALE_IN",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 2,
+          "waste_cost_usd": 0.00017792708333333335,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:37+00:00",
+      "elapsed_sec": 70.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 7.33,
+        "mem_percent": 7.02,
+        "mem_mb": 53.95,
+        "rps_pay": 23.47,
+        "p95_latency_ms": 237.1,
+        "pred_cpu_pct": 8.08,
+        "pred_mem_pct": 12.35,
+        "pred_rps": 26.77,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 2,
+          "action": "SCALE_IN",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:42+00:00",
+      "elapsed_sec": 75.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 7.33,
+        "mem_percent": 7.02,
+        "mem_mb": 53.94,
+        "rps_pay": 25.2,
+        "p95_latency_ms": 230.44,
+        "pred_cpu_pct": 8.08,
+        "pred_mem_pct": 11.48,
+        "pred_rps": 28.62,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0,
+        "root_cause": "healthy_workload",
+        "ground_truth_fault": 0,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 1,
+          "action": "SCALE_IN",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "HOLD",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:47+00:00",
+      "elapsed_sec": 80.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 66.07,
+        "mem_percent": 7.03,
+        "mem_mb": 54.03,
+        "rps_pay": 23.27,
+        "p95_latency_ms": 244.29,
+        "pred_cpu_pct": 35.4,
+        "pred_mem_pct": 10.11,
+        "pred_rps": 23.09,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "cpu_spin_fault_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 2,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:52+00:00",
+      "elapsed_sec": 85.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 65.8,
+        "mem_percent": 7.04,
+        "mem_mb": 54.05,
+        "rps_pay": 20.6,
+        "p95_latency_ms": 357.4,
+        "pred_cpu_pct": 40.84,
+        "pred_mem_pct": 9.45,
+        "pred_rps": 16.46,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "cpu_spin_fault_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 2,
+          "action": "HOLD",
+          "cost_usd": 0.00017792708333333335,
+          "wasted_replicas": 1,
+          "waste_cost_usd": 8.896354166666667e-05,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:09:57+00:00",
+      "elapsed_sec": 90.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 67.73,
+        "mem_percent": 7.04,
+        "mem_mb": 54.04,
+        "rps_pay": 17.54,
+        "p95_latency_ms": 413.17,
+        "pred_cpu_pct": 46.09,
+        "pred_mem_pct": 8.89,
+        "pred_rps": 12.38,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "cpu_spin_fault_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "SCALE_OUT_PROACTIVE",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 2,
+          "waste_cost_usd": 0.00017792708333333335,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:10:02+00:00",
+      "elapsed_sec": 95.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 66.13,
+        "mem_percent": 7.04,
+        "mem_mb": 54.05,
+        "rps_pay": 17.21,
+        "p95_latency_ms": 442.11,
+        "pred_cpu_pct": 46.81,
+        "pred_mem_pct": 8.04,
+        "pred_rps": 14.16,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "cpu_spin_fault_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 2,
+          "waste_cost_usd": 0.00017792708333333335,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:10:07+00:00",
+      "elapsed_sec": 100.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 58.27,
+        "mem_percent": 7.04,
+        "mem_mb": 54.08,
+        "rps_pay": 16.47,
+        "p95_latency_ms": 457.87,
+        "pred_cpu_pct": 47.01,
+        "pred_mem_pct": 6.89,
+        "pred_rps": 15.51,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "cpu_spin_fault_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 2,
+          "waste_cost_usd": 0.00017792708333333335,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:10:12+00:00",
+      "elapsed_sec": 105.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 69.0,
+        "mem_percent": 7.04,
+        "mem_mb": 54.08,
+        "rps_pay": 17.27,
+        "p95_latency_ms": 457.58,
+        "pred_cpu_pct": 50.95,
+        "pred_mem_pct": 6.01,
+        "pred_rps": 17.32,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "cpu_spin_fault_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 2,
+          "waste_cost_usd": 0.00017792708333333335,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-15T06:10:17+00:00",
+      "elapsed_sec": 110.0,
+      "scenario": "bill_shock_demo",
+      "metrics": {
+        "cpu_util_pct": 65.27,
+        "mem_percent": 7.04,
+        "mem_mb": 54.07,
+        "rps_pay": 17.2,
+        "p95_latency_ms": 457.4,
+        "pred_cpu_pct": 50.87,
+        "pred_mem_pct": 5.92,
+        "pred_rps": 17.86,
+        "forecast_backend": "pytorch_bilstm_mps"
+      },
+      "guard": {
+        "is_anomaly": true,
+        "anomaly_score": 1.0,
+        "root_cause": "cpu_spin_fault_decoupled_from_rps",
+        "ground_truth_fault": 1,
+        "genuine_needed_replicas": 1
+      },
+      "policies": {
+        "reactive_hpa": {
+          "replicas": 8,
+          "action": "SCALE_OUT_REACTIVE",
+          "cost_usd": 0.0007117083333333334,
+          "wasted_replicas": 7,
+          "waste_cost_usd": 0.0006227447916666667,
+          "sla_breach": 1
+        },
+        "naive_ml": {
+          "replicas": 3,
+          "action": "HOLD",
+          "cost_usd": 0.00026689062500000004,
+          "wasted_replicas": 2,
+          "waste_cost_usd": 0.00017792708333333335,
+          "sla_breach": 1
+        },
+        "aegisops_guard": {
+          "replicas": 1,
+          "action": "BLOCK_SCALE_AND_HEAL",
+          "cost_usd": 8.896354166666667e-05,
+          "wasted_replicas": 0,
+          "waste_cost_usd": 0.0,
+          "sla_breach": 0
+        }
+      }
+    }
+  ]
+}

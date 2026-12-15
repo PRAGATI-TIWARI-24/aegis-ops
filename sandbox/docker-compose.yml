@@ -1,0 +1,75 @@
+services:
+  payment-service:
+    build:
+      context: ./payment-service
+    container_name: aegis-payment-service
+    ports:
+      - "8001:8001"
+    environment:
+      - CONTAINER_MEM_LIMIT_MB=768
+    mem_limit: 768m
+    cpus: 1.5
+    restart: unless-stopped
+    networks:
+      - aegis-net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: aegis-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=aegis
+      - POSTGRES_PASSWORD=aegispass
+      - POSTGRES_DB=aegisops
+    volumes:
+      - aegis_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis -d aegisops"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - aegis-net
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    container_name: aegis-cadvisor
+    ports:
+      - "8080:8080"
+    privileged: true
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    restart: unless-stopped
+    networks:
+      - aegis-net
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: aegis-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - aegis_prom_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=7d"
+    depends_on:
+      - payment-service
+      - cadvisor
+    restart: unless-stopped
+    networks:
+      - aegis-net
+
+networks:
+  aegis-net:
+    driver: bridge
+
+volumes:
+  aegis_pg_data:
+  aegis_prom_data:

@@ -1,0 +1,27 @@
+{
+  "machine": "machine-1-1",
+  "num_feats": 38,
+  "window_size": 10,
+  "d_model": 32,
+  "nhead": 4,
+  "dropout": 0.0,
+  "top_k": 5,
+  "scale_floor": 0.02,
+  "pot_init_percentile": 99.5,
+  "pot_risk": 0.0001,
+  "level_mult": 1.15,
+  "metrics": {
+    "spot_init_threshold": 0.20294205611770122,
+    "spot_final_threshold": 0.33236239063322587,
+    "roc_auc": 0.8870335316640272,
+    "raw_precision": 0.7577197149643705,
+    "raw_recall": 0.1184112843355605,
+    "raw_f1": 0.20481540930979134,
+    "pa_precision": 0.9635193133047211,
+    "pa_recall": 1.0,
+    "pa_f1": 0.9814207650273225,
+    "hit_rate_100": 0.3944093199534864,
+    "hit_rate_150": 0.5225967957276368,
+    "oracle_pa_f1_ceiling": 0.9996289424860854
+  }
+}

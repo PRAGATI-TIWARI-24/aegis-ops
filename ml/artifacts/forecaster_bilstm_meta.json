@@ -1,0 +1,37 @@
+{
+  "architecture": "Residual_BiLSTM_NLinearSkip",
+  "dataset": "alibaba_2018_real_300s",
+  "step_seconds": 300,
+  "input_dim": 7,
+  "target_dim": 3,
+  "target_names": [
+    "cpu_util_percent",
+    "mem_util_percent",
+    "disk_io_percent"
+  ],
+  "input_window": 24,
+  "horizon": 3,
+  "hidden_dim": 48,
+  "num_layers": 1,
+  "dropout": 0.2,
+  "underpredict_weight": 1.0,
+  "metrics": {
+    "cpu_rmse": 5.746869105574057,
+    "cpu_mae": 4.305505275726318,
+    "cpu_mape_pct": 9.932384490966797,
+    "cpu_r2": 0.5421652793884277,
+    "peak_cpu_mae": 5.01507568359375,
+    "mem_rmse": 1.5985747217845465,
+    "disk_rmse": 2.2272622598320715,
+    "cpu_rmse_improvement_vs_baseline_pct": 11.129817821920884
+  },
+  "baseline_metrics": {
+    "baseline_cpu_rmse": 6.466588640561593,
+    "baseline_cpu_mae": 4.8809123039245605,
+    "baseline_cpu_mape_pct": 11.312017440795898,
+    "baseline_cpu_r2": 0.42030900716781616,
+    "baseline_peak_cpu_mae": 5.622421741485596,
+    "baseline_mem_rmse": 1.8624178567476002,
+    "baseline_disk_rmse": 2.6580058857814586
+  }
+}
